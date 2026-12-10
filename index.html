@@ -282,6 +282,23 @@ a:hover{color:var(--brown3);border-bottom-color:var(--brown2)}
   background:var(--card2);transform:translateY(-1px);
 }
 
+/* ===== 2.0 / 1.0 分栏 ===== */
+.lead{margin:0 0 14px;font-size:13.5px;line-height:1.75;color:var(--brown2)}
+.vh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:20px 0 10px}
+.vh:first-of-type{margin-top:4px}
+.vh h3{margin:0;font-size:16px;font-weight:800;color:var(--brown3);letter-spacing:.4px}
+.vhver{font-size:12px;font-weight:700;color:var(--brown2);opacity:.78;letter-spacing:.2px}
+.vhtag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.5px}
+.vhtag.now{background:var(--btn-bg);color:var(--btn-fg);box-shadow:var(--btn-shadow)}
+.vhtag.stop{background:var(--chip-bg,rgba(125,82,50,.10));color:var(--brown2)}
+.vh.old{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line,rgba(125,82,50,.18))}
+.dlhint{margin:4px 0 12px;font-size:13px;line-height:1.7;color:var(--brown2)}
+.note.info{border-left-color:var(--blue,#4670F3);background:var(--info-bg,rgba(70,112,243,.07))}
+@media(max-width:520px){
+  .vh h3{font-size:15px}
+  .vhver{font-size:11px}
+}
+
 /* ===== 版本条：三项均分一行，无分隔线 ===== */
 .ver{
   display:grid;
@@ -586,7 +603,7 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     <h1>Lc 登录管理工具</h1>
     <p class="sub">安卓端账号登录管理工具 · 上号 / 抓号 / 挂机 三合一</p>
     <div class="badges">
-      <span class="badge on">v228 最新版</span>
+      <span class="badge on">v230 最新版（2.0）</span>
       <span class="badge">Android 8.0+</span>
       <span class="badge">免 Root 可用</span>
     </div>
@@ -631,20 +648,36 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
   <div class="card" id="version">
     <h2><span class="n">2</span>版本与下载</h2>
 
+    <p class="lead">目前两条产品线并行，<b>2.0</b> 是主推版本，<b>1.0</b> 已暂停更新。</p>
+
+    <div class="vh">
+      <span class="vhtag now">主推</span>
+      <h3>2.0 版本</h3>
+      <span class="vhver">v230 · 2026.12.05</span>
+    </div>
+
     <div class="ver">
       <div>
         <span class="k">当前版本</span>
-        <span class="v">v228</span>
+        <span class="v">v230</span>
       </div>
       <div>
         <span class="k">发布日期</span>
-        <span class="v">2026.12.04</span>
+        <span class="v">2026.12.05</span>
       </div>
       <div>
         <span class="k">安装包体积</span>
-        <span class="v">约 5.17 MB</span>
+        <span class="v">约 5.33 MB</span>
       </div>
     </div>
+
+    <div class="note info">
+      <b>2.0 是什么：</b>整套界面换成 ColorOS 同款液态玻璃，同时修掉了「验证口令后闪退」这个致命 bug，
+      日志改双落点写入（没存储权限也能拿到），弱机能自动降级进安全模式页。
+      <b>最低要求 Android 12（API 31）</b>，低于此版本请装 1.0。
+    </div>
+
+    <p class="dlhint">2.0 安装包（TIM 版 / QQ 版任选）在下面三个网盘里，哪个快用哪个：</p>
 
     <div class="dlgrid">
       <a class="dlrow" href="https://yun.139.com/shareweb/#/w/i/2rJV7GtJw70ki" target="_blank" rel="noopener">
@@ -674,15 +707,27 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
 
     <div class="note warn">
-      <b>安装提示：</b>三个网盘里都放的是同一个安装包（v228），任选一个网盘下载即可，哪个快用哪个。
+      <b>安装提示：</b>直接覆盖安装，不用卸载，聊天记录和账号数据都在。
       安装时如果提示「未知来源」，按系统提示去设置里允许一次就好。
+    </div>
+
+    <div class="vh old">
+      <span class="vhtag stop">暂停更新</span>
+      <h3>1.0 版本</h3>
+      <span class="vhver">v225 · 2026.11.24</span>
+    </div>
+
+    <div class="note">
+      <b>1.0 已停止更新</b>，但还能继续用，不会弹更新提示骚扰你。
+      旧机型（Android 8.0 以上、装不了 2.0）继续用这一版就行，功能都在。
+      想升级到 2.0，从上面的网盘下载覆盖安装即可，配置和账号数据都会保留。
     </div>
   </div>
 
   <!-- ==================== 3 激活方式怎么选 ==================== -->
   <div class="card" id="choose">
     <h2><span class="n">3</span>激活方式怎么选</h2>
-    <p>从 v228 开始只发一个安装包，不再分「隐藏版 / 卸载版」。功能全在这一个包里，区别只在于用哪种方式提权。</p>
+    <p>从 2.0（v228 起）只发一个安装包，不再分「隐藏版 / 卸载版」。功能全在这一个包里，区别只在于用哪种方式提权。</p>
 
     <div class="two">
       <div class="vbox hi">
@@ -942,7 +987,7 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
 
     <details>
       <summary>为什么安装包比以前的版本大（5.17 MB）</summary>
-      <p>v228 换了全新界面框架，功能也比原来多了很多（验号、流体云、日志打包、双群客服），代码量自然上去了。包体主要构成：</p>
+      <p>2.0 换了全新界面框架，功能也比原来多了很多（验号、流体云、日志打包、双群客服），代码量自然上去了。包体主要构成：</p>
       <p>· 代码约 4.84 MB（classes.dex，含界面框架与全部功能）　· 图片资源约 165 KB（赞赏二维码、图标、背景图）　· 其余为资源索引与开源协议声明</p>
       <p>没加任何后台常驻服务，也不含广告 SDK。</p>
     </details>
@@ -956,7 +1001,7 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
 
   <!-- ==================== 9 更新日志 ==================== -->
   <div class="card" id="changelog">
-    <h2><span class="n">9</span>v228 更新日志</h2>
+    <h2><span class="n">9</span>v230 更新日志</h2>
 
     <h3>全量更换界面</h3>
     <ul>
