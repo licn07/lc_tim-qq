@@ -1,0 +1,22 @@
+{
+  "versionCode": 230,
+  "versionName": "2026.12.05-QQ",
+  "minVersionCode": 230,
+  "changelog": "【QQ 版 2.0 更新 · v230】\n\n本版占 QQ 包名（com.tencent.mobileqq），装上就顶替 QQ，游戏直接调起，不用 Root、不用 Shizuku。\n装之前先卸载原 QQ（包名冲突装不上），记得备份聊天记录。\n\n1. 【彻底零依赖】删干净整套 Shizuku：Helper、UserService、伪装卸载页、通道页、权限声明。包体小 131 KB，dex 里零引用。\n2. 【修致命闪退】验证完口令黑屏退出已修。根因是标记异步写盘 + 主界面重复拉起形成死循环。\n3. 【日志能拿到了】双落点写入，没存储权限也能看。新增「我的 → 查看崩溃日志」。\n4. 【弱机安全模式】闪退一次后自动进纯色安全模式页，功能全在，可一键打包日志。\n5. 【强制更新修复】不再一点「稍后再说」就永久免检。网络不通给 3 天宽限。\n6. 【安全加固】票据加密存私有目录、签名校验提启动闸门、链接精确域名判断。\n7. 【防破解】字符串全加密，类名方法名混淆，字段名混淆。\n\n界面已按 QQ 版适配：没有「伪装卸载 QQ」按钮，没有「通道」页。",
+  "downloads": [
+    {
+      "name": "中国移动云盘（不限速·推荐）",
+      "url": "https://yun.139.com/shareweb/#/w/i/2rJV7GtJw70ki"
+    },
+    {
+      "name": "迅雷云盘",
+      "url": "https://pan.xunlei.com/s/VOjfAF-1eQp0GgVEkeNvvICAA1?pwd=ngqb#"
+    },
+    {
+      "name": "UC 网盘",
+      "url": "https://drive.uc.cn/s/516622f4d8074?public=1"
+    }
+  ],
+  "size": 5455977,
+  "md5": "cec46aa2a84fe166f41eab5c31a89b1a"
+}
