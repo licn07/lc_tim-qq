@@ -282,7 +282,45 @@ a:hover{color:var(--brown3);border-bottom-color:var(--brown2)}
   background:var(--card2);transform:translateY(-1px);
 }
 
-/* ===== 2.0 / 1.0 分栏 ===== */
+/* ===== 获取口令弹窗 ===== */
+.gs-mask{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 28px;
+  background:rgba(28,22,16,.46);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  animation:gsFade .2s ease both;
+}
+.gs-mask[hidden]{display:none}
+.gs-box{
+  width:100%;max-width:340px;
+  background:var(--card,#fff);
+  border-radius:20px;
+  padding:26px 24px 18px;
+  box-shadow:0 18px 48px rgba(60,40,20,.28),inset 0 1px 0 rgba(255,255,255,.6);
+  animation:gsPop .26s cubic-bezier(.2,.9,.3,1.1) both;
+}
+.gs-box h3{margin:0 0 12px;font-size:17px;font-weight:800;color:var(--brown3,#3d2f22);letter-spacing:.3px}
+.gs-box p{margin:0 0 20px;font-size:13.5px;line-height:1.85;color:var(--brown2,#6b5a48)}
+.gs-btns{display:flex;gap:10px}
+.gs-btn{
+  flex:1;border:0;cursor:pointer;
+  padding:12px 0;border-radius:14px;
+  font-size:14.5px;font-weight:700;font-family:inherit;
+  transition:transform .12s ease,opacity .12s ease;
+}
+.gs-btn:active{transform:scale(.96)}
+.gs-btn.ghost{background:var(--chip-bg,rgba(125,82,50,.09));color:var(--brown2,#6b5a48)}
+.gs-btn.solid{background:var(--btn-bg,linear-gradient(140deg,#a97a52,#7d5232 88%));color:#fdf7ef;box-shadow:0 8px 20px rgba(125,82,50,.26)}
+@keyframes gsFade{from{opacity:0}to{opacity:1}}
+@keyframes gsPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.card.gs-flash{animation:gsFlash 1.6s ease}
+@keyframes gsFlash{
+  0%,100%{box-shadow:0 0 0 0 rgba(169,122,82,0)}
+  30%{box-shadow:0 0 0 4px rgba(169,122,82,.42),0 10px 34px rgba(169,122,82,.24)}
+}
+
+/* ===== 2.0 / 旧版 v225 分栏 ===== */
 .lead{margin:0 0 14px;font-size:13.5px;line-height:1.75;color:var(--brown2)}
 .vh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:20px 0 10px}
 .vh:first-of-type{margin-top:4px}
@@ -532,6 +570,21 @@ details p:last-child{margin-bottom:0}
   color:var(--qq-fg);
   border-bottom:none;
 }
+.qqlink.hot{
+  border:1.5px solid rgba(255,255,255,.62);
+  box-shadow:0 9px 26px rgba(43,95,168,.42);
+}
+.qqlink.hot .qic{
+  background:rgba(255,255,255,.28);
+}
+.qqlink .qhot{
+  display:inline-block;margin-left:7px;
+  padding:1.5px 8px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.4px;
+  background:rgba(255,255,255,.94);
+  color:#2b5fa8;
+  vertical-align:1px;
+}
 .qqlink:last-child{margin-bottom:0}
 .qqlink .qic{
   width:38px;height:38px;flex:0 0 38px;
@@ -603,27 +656,66 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     <h1>Lc 登录管理工具</h1>
     <p class="sub">安卓端账号登录管理工具 · 上号 / 抓号 / 挂机 三合一</p>
     <div class="badges">
-      <span class="badge on">v230 最新版（2.0）</span>
+      <span class="badge on">v231 最新版（2.0）</span>
       <span class="badge">Android 8.0+</span>
       <span class="badge">免 Root 可用</span>
     </div>
   </header>
 
   <div class="toc">
+    <a href="#group">粉丝群</a>
     <a href="#about">项目简介</a>
     <a href="#version">版本与下载</a>
-    <a href="#choose">激活方式怎么选</a>
+    <a href="#pick">怎么选包</a>
+    <a href="#choose">激活方式</a>
     <a href="#root">Root 教程</a>
     <a href="#shizuku">Shizuku 教程</a>
     <a href="#usage">使用方法</a>
-    <a href="#group">粉丝群</a>
     <a href="#faq">常见问题</a>
     <a href="#changelog">更新日志</a>
+    <a href="#legacy">旧版本 v225</a>
+    </div>
+
+  <!-- ==================== 1 粉丝群 ==================== -->
+  <div class="card" id="group">
+    <h2><span class="n">1</span>粉丝群</h2>
+    <p>口令在群公告里，用不上或者遇到问题都进群说。三个群内容一样，进一个就行，都满了再进下一个。</p>
+
+    <a class="qqlink hot" href="https://qun.qq.com/universal-share/share?ac=1&amp;authKey=42OYk%2F5uhl4mUXMafgfa1M5R555FL0E0zUDFAqoe54Q3wBP3lS22tx8ukUIVAXpA&amp;busi_data=eyJncm91cENvZGUiOiIxMDcyMjc4OTI5IiwidG9rZW4iOiJRNW1NRytta3Bva1hpQ3VFRXdvanNZZk9vUnpoV1JTMEZxMHE0TSszcUM1ZzJ3K29HL3NYZnM3emRQdlEvbHlKIiwidWluIjoiMzY2ODM3NjQ1In0%3D&amp;data=5o6ErRruiPOltL9Dncb2wUxX3N6wOEjSExLheLRwhMUNNdL7yJoYuecx3DpKc6swIoFXXJ1KALglWhPXEZY9Pg&amp;svctype=4&amp;tempid=h5_group_info" target="_blank" rel="noopener">
+      <span class="qic">3</span>
+      <span class="qm">
+        <span class="qn">禁广 Lc-上号器3群<span class="qhot">推荐</span></span>
+        <span class="qd">新群人少 · 建议先进这个</span>
+      </span>
+      <span class="qarrow">›</span>
+    </a>
+
+    <a class="qqlink" href="https://qun.qq.com/universal-share/share?ac=1&amp;authKey=Z%2BlSSfzIaKawBM27YmJXPUYd7G63rxVtpHvhCnYADlzoA5uIRvfye1v93DtPgNXG&amp;busi_data=eyJncm91cENvZGUiOiIxMTI3MzM5MTA3IiwidG9rZW4iOiJ1b2lJWkhkdGsxYmVDd0RLWlRSZUJRQzBLYWtVaG0vMXVSbUJ3ZUVPT1hSaWdjaWE5VGZDQ0szeDlUei80N25pIiwidWluIjoiMzY2ODM3NjQ1In0%3D&amp;data=5-N31v_dDEbwEd9MVbFLy_N8QeEf0CNUfSzVmxHA6AA7qUFFqupyOshwmUpC99yvFdhhn-07TXaxnY2VGLIudQ&amp;svctype=4&amp;tempid=h5_group_info" target="_blank" rel="noopener">
+      <span class="qic">1</span>
+      <span class="qm">
+        <span class="qn">禁广 Lc-上号器</span>
+        <span class="qd">主群 · 口令 / 更新 / 反馈</span>
+      </span>
+      <span class="qarrow">›</span>
+    </a>
+
+    <a class="qqlink" href="https://qun.qq.com/universal-share/share?ac=1&amp;authKey=CR%2BIk9WMAvIF1FdnkT8OerRDKZOu8mUbH%2F7nGgqhWRWPSnOtbNAHHVi2mdR4W56b&amp;busi_data=eyJncm91cENvZGUiOiIxMDUxNDc3NTM0IiwidG9rZW4iOiJrQ0xJcVBzUFR2RHo2bGdINDVQek9ZcmpGa2ZBVVQvS3Q0K1NyalNhS09tYTkrUkZwM0oxdWlmU2dVallmYWVIIiwidWluIjoiMzY2ODM3NjQ1In0%3D&amp;data=adIXcRBuYmv6M7c8C9rsS2N0PjkTUUlBsai-RLIxJPuHXKc0tsUASYcTUn-HtDJ886vtU_NRRtFN30SXImmfiQ&amp;svctype=4&amp;tempid=h5_group_info" target="_blank" rel="noopener">
+      <span class="qic">2</span>
+      <span class="qm">
+        <span class="qn">禁广 Lc-上号器2群</span>
+        <span class="qd">备用群 · 主群满了进这个</span>
+      </span>
+      <span class="qarrow">›</span>
+    </a>
+
+    <div class="note">
+      点链接会直接跳到 QQ 加群页，手机上装了 QQ 会自动唤起。<b>群号：</b>三群 1072278929 · 主群 1127339107 · 二群 1051477534
+    </div>
   </div>
 
-  <!-- ==================== 1 项目简介 ==================== -->
+  <!-- ==================== 2 项目简介 ==================== -->
   <div class="card" id="about">
-    <h2><span class="n">1</span>项目简介</h2>
+    <h2><span class="n">2</span>项目简介</h2>
     <p>
       Lc 登录管理工具是一款安卓端的账号登录管理工具，主要用来管理游戏账号的上号、抓号与挂机。
       核心能力是<b>伪装卸载 QQ</b>：把手机上的 QQ 临时隐藏起来，让游戏调起本工具完成登录，
@@ -644,37 +736,43 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
   </div>
 
-  <!-- ==================== 2 版本与下载 ==================== -->
+  <!-- ==================== 3 版本与下载 ==================== -->
   <div class="card" id="version">
-    <h2><span class="n">2</span>版本与下载</h2>
+    <h2><span class="n">3</span>版本与下载</h2>
 
-    <p class="lead">目前两条产品线并行，<b>2.0</b> 是主推版本，<b>1.0</b> 已暂停更新。</p>
+    <p class="lead">下面就是 <b>2.0</b>（最新版）。如果你的手机装不上，页面底部另外附了 <b>旧版本 v225</b> 的说明和安装包。</p>
 
     <div class="vh">
       <span class="vhtag now">主推</span>
       <h3>2.0 版本</h3>
-      <span class="vhver">v230 · 2026.12.05</span>
+      <span class="vhver">v231 · 2026.12.12</span>
     </div>
 
     <div class="ver">
       <div>
         <span class="k">当前版本</span>
-        <span class="v">v230</span>
+        <span class="v">v231</span>
       </div>
       <div>
         <span class="k">发布日期</span>
-        <span class="v">2026.12.05</span>
+        <span class="v">2026.12.12</span>
       </div>
       <div>
         <span class="k">安装包体积</span>
-        <span class="v">约 5.33 MB</span>
+        <span class="v">约 5.34 MB</span>
       </div>
     </div>
 
     <div class="note info">
       <b>2.0 是什么：</b>整套界面换成 ColorOS 同款液态玻璃，同时修掉了「验证口令后闪退」这个致命 bug，
       日志改双落点写入（没存储权限也能拿到），弱机能自动降级进安全模式页。
-      <b>最低要求 Android 12（API 31）</b>，低于此版本请装 1.0。
+      <b>最低要求 Android 12（API 31）</b>，低于此版本请装旧版本 v225。
+    </div>
+
+    <div class="note info">
+      <b>口令怎么拿：</b>装上打开后会停在「口令验证」页，输对口令才能用。
+      页面上有个 <b>「获取口令」</b> 按钮，点它就会打开本页并弹提示，
+      确认后直接跳到下面的加群板块，进群看群公告拿口令。
     </div>
 
     <p class="dlhint">2.0 安装包（TIM 版 / QQ 版任选）在下面三个网盘里，哪个快用哪个：</p>
@@ -710,23 +808,52 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
       <b>安装提示：</b>直接覆盖安装，不用卸载，聊天记录和账号数据都在。
       安装时如果提示「未知来源」，按系统提示去设置里允许一次就好。
     </div>
+  </div>
 
-    <div class="vh old">
-      <span class="vhtag stop">暂停更新</span>
-      <h3>1.0 版本</h3>
-      <span class="vhver">v225 · 2026.11.24</span>
+  <!-- ==================== 4 怎么选包 ==================== -->
+  <div class="card" id="pick">
+    <h2><span class="n">4</span>怎么选包（TIM 版 / QQ 版）</h2>
+    <p>2.0 只有一个版本，但分 <b>TIM 版</b> 和 <b>QQ 版</b> 两个安装包。
+    区别只在于怎么处理你手机上的 QQ，功能完全一样。</p>
+
+    <div class="note info">
+      <b>先确认系统：</b>2.0 需要 <b>Android 12（API 31）及以上</b>。
+      低于这个版本（Android 8.0 ~ 11）装不上，请直接看页面底部的「旧版本 v225」。
     </div>
 
-    <div class="note">
-      <b>1.0 已停止更新</b>，但还能继续用，不会弹更新提示骚扰你。
-      旧机型（Android 8.0 以上、装不了 2.0）继续用这一版就行，功能都在。
-      想升级到 2.0，从上面的网盘下载覆盖安装即可，配置和账号数据都会保留。
+    <div class="two">
+      <div class="vbox">
+        <span class="tag">不用卸载 QQ</span>
+        <h4>TIM 版</h4>
+        <p><b>包名：</b>com.tencent.tim，跟官方 QQ 不冲突。</p>
+        <p><b>做法：</b>官方 QQ 原地不动。要上号时在软件里点「伪装卸载 QQ」，
+        把 QQ 临时藏起来，用完一键恢复，聊天记录全保留。</p>
+        <p><b>需要提权：</b>Root 或 Shizuku，二选一。</p>
+      </div>
+      <div class="vbox">
+        <span class="tag g">零依赖</span>
+        <h4>QQ 版</h4>
+        <p><b>包名：</b>com.tencent.mobileqq，直接顶替官方 QQ。</p>
+        <p><b>做法：</b>装之前必须先把手机里的 QQ 卸载（包名冲突），记得备份聊天记录。
+        装上后游戏点 QQ 登录直接调起，不用藏。</p>
+        <p><b>需要提权：</b>不需要。Root、Shizuku 都不用装。</p>
+      </div>
+    </div>
+
+    <div class="note warn">
+      <b>一句话总结：</b>还想正常用 QQ → 选 <b>TIM 版</b>；
+      手机里本来就不用 QQ、或愿意卸载 → 选 <b>QQ 版</b>，省事到底。
+    </div>
+
+    <div class="note danger">
+      <b>别装两个：</b>TIM 版和 QQ 版包名不同，可以共存，但会抢同一个数据目录，
+      同时开可能互相写坏数据。建议只留一个。
     </div>
   </div>
 
-  <!-- ==================== 3 激活方式怎么选 ==================== -->
+  <!-- ==================== 5 激活方式怎么选 ==================== -->
   <div class="card" id="choose">
-    <h2><span class="n">3</span>激活方式怎么选</h2>
+    <h2><span class="n">5</span>激活方式怎么选</h2>
     <p>从 2.0（v228 起）只发一个安装包，不再分「隐藏版 / 卸载版」。功能全在这一个包里，区别只在于用哪种方式提权。</p>
 
     <div class="two">
@@ -753,9 +880,9 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
   </div>
 
-  <!-- ==================== 4 Root 教程 ==================== -->
+  <!-- ==================== 6 Root 教程 ==================== -->
   <div class="card" id="root">
-    <h2><span class="n">4</span>Root 激活教程</h2>
+    <h2><span class="n">6</span>Root 激活教程</h2>
     <p>手机已经 Root（装了 Magisk 或 KernelSU）的话，走这条路最简单，配一次永久有效。</p>
 
     <div class="step">
@@ -795,9 +922,9 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
   </div>
 
-  <!-- ==================== 5 Shizuku 教程 ==================== -->
+  <!-- ==================== 7 Shizuku 教程 ==================== -->
   <div class="card" id="shizuku">
-    <h2><span class="n">5</span>Shizuku 激活教程（免 Root）</h2>
+    <h2><span class="n">7</span>Shizuku 激活教程（免 Root）</h2>
     <p>手机没有 Root 的话，用 Shizuku 借系统权限，效果和 Root 一样。</p>
 
     <div class="step">
@@ -843,9 +970,9 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
   </div>
 
-  <!-- ==================== 6 使用方法 ==================== -->
+  <!-- ==================== 8 使用方法 ==================== -->
   <div class="card" id="usage">
-    <h2><span class="n">6</span>日常使用方法</h2>
+    <h2><span class="n">8</span>日常使用方法</h2>
 
     <h3>第一次使用</h3>
     <div class="step">
@@ -898,37 +1025,9 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
   </div>
 
-  <!-- ==================== 7 粉丝群 ==================== -->
-  <div class="card" id="group">
-    <h2><span class="n">7</span>粉丝群</h2>
-    <p>口令在群公告里，用不上或者遇到问题都进群说。两个群内容一样，进一个就行，都满了再进另一个。</p>
-
-    <a class="qqlink" href="https://qun.qq.com/universal-share/share?ac=1&amp;authKey=Z%2BlSSfzIaKawBM27YmJXPUYd7G63rxVtpHvhCnYADlzoA5uIRvfye1v93DtPgNXG&amp;busi_data=eyJncm91cENvZGUiOiIxMTI3MzM5MTA3IiwidG9rZW4iOiJ1b2lJWkhkdGsxYmVDd0RLWlRSZUJRQzBLYWtVaG0vMXVSbUJ3ZUVPT1hSaWdjaWE5VGZDQ0szeDlUei80N25pIiwidWluIjoiMzY2ODM3NjQ1In0%3D&amp;data=5-N31v_dDEbwEd9MVbFLy_N8QeEf0CNUfSzVmxHA6AA7qUFFqupyOshwmUpC99yvFdhhn-07TXaxnY2VGLIudQ&amp;svctype=4&amp;tempid=h5_group_info" target="_blank" rel="noopener">
-      <span class="qic">1</span>
-      <span class="qm">
-        <span class="qn">禁广 Lc-上号器</span>
-        <span class="qd">主群 · 口令 / 更新 / 反馈</span>
-      </span>
-      <span class="qarrow">›</span>
-    </a>
-
-    <a class="qqlink" href="https://qun.qq.com/universal-share/share?ac=1&amp;authKey=CR%2BIk9WMAvIF1FdnkT8OerRDKZOu8mUbH%2F7nGgqhWRWPSnOtbNAHHVi2mdR4W56b&amp;busi_data=eyJncm91cENvZGUiOiIxMDUxNDc3NTM0IiwidG9rZW4iOiJrQ0xJcVBzUFR2RHo2bGdINDVQek9ZcmpGa2ZBVVQvS3Q0K1NyalNhS09tYTkrUkZwM0oxdWlmU2dVallmYWVIIiwidWluIjoiMzY2ODM3NjQ1In0%3D&amp;data=adIXcRBuYmv6M7c8C9rsS2N0PjkTUUlBsai-RLIxJPuHXKc0tsUASYcTUn-HtDJ886vtU_NRRtFN30SXImmfiQ&amp;svctype=4&amp;tempid=h5_group_info" target="_blank" rel="noopener">
-      <span class="qic">2</span>
-      <span class="qm">
-        <span class="qn">禁广 Lc-上号器2群</span>
-        <span class="qd">备用群 · 主群满了进这个</span>
-      </span>
-      <span class="qarrow">›</span>
-    </a>
-
-    <div class="note">
-      点链接会直接跳到 QQ 加群页，手机上装了 QQ 会自动唤起。<b>群号：</b>主群 1127339107 · 二群 1051477534
-    </div>
-  </div>
-
-  <!-- ==================== 8 常见问题 ==================== -->
+  <!-- ==================== 9 常见问题 ==================== -->
   <div class="card" id="faq">
-    <h2><span class="n">8</span>常见问题</h2>
+    <h2><span class="n">9</span>常见问题</h2>
 
     <details>
       <summary>伪装卸载后数据会丢吗？</summary>
@@ -994,14 +1093,14 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
 
     <details>
       <summary>能不能和真 QQ 同时装</summary>
-      <p>新版包名是 <code>com.lc.timmax.oppo20</code>，和真 QQ（<code>com.tencent.mobileqq</code>）、老 TIM 版（<code>com.tencent.tim</code>）都不一样，可以共存。</p>
+      <p>TIM 版包名是 <code>com.tencent.tim</code>，和真 QQ（<code>com.tencent.mobileqq</code>）不一样，可以共存。</p>
       <p>但同一台手机只建议装一个，功能重复，没必要。要换版本先卸载旧的再装，避免两个同时开抢同一份数据。</p>
     </details>
   </div>
 
-  <!-- ==================== 9 更新日志 ==================== -->
+  <!-- ==================== 10 更新日志 ==================== -->
   <div class="card" id="changelog">
-    <h2><span class="n">9</span>v230 更新日志</h2>
+    <h2><span class="n">10</span>v231 更新日志</h2>
 
     <h3>全量更换界面</h3>
     <ul>
@@ -1038,9 +1137,9 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
   </div>
 
-  <!-- ==================== 9 历史日志 ==================== -->
+  <!-- ==================== 11 历史日志 ==================== -->
   <div class="card" id="changelog_old">
-    <h2><span class="n">9</span>v225 更新日志</h2>
+    <h2><span class="n">11</span>v225 更新日志</h2>
 
     <h3>重点修复</h3>
     <ul>
@@ -1071,6 +1170,65 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     </div>
   </div>
 
+  <!-- ==================== 附：旧版本 v225 ==================== -->
+  <div class="card" id="legacy">
+    <h2><span class="n">附</span>旧版本 v225（老手机专用）</h2>
+
+    <div class="note info">
+      <b>这一节只给装不了 2.0 的手机看。</b>如果你的手机是 Android 12 以上，
+      直接装上面的 2.0 就行，不需要看这里。
+    </div>
+
+    <div class="ver">
+      <div>
+        <span class="k">版本号</span>
+        <span class="v">v225</span>
+      </div>
+      <div>
+        <span class="k">发布日期</span>
+        <span class="v">2026.11.24</span>
+      </div>
+      <div>
+        <span class="k">系统要求</span>
+        <span class="v">Android 8.0+</span>
+      </div>
+    </div>
+
+    <div class="vh old">
+      <span class="vhtag stop">暂停更新</span>
+      <h3>什么时候才用这一版</h3>
+    </div>
+
+    <p><b>只有两种情况：</b></p>
+    <p>① 手机系统低于 Android 12，装 2.0 提示「解析包错误」或「应用未安装」；</p>
+    <p>② 装上 2.0 后点开就闪退，连安全模式页都进不去。</p>
+
+    <p style="margin-top:12px">遇到上面任一情况，回来装这一版即可。功能是完整的，只是界面是旧的。</p>
+
+    <div class="note warn">
+      <b>已停止更新</b>，不会再推送新版本，不会弹更新提示骚扰你。
+      但能正常用，不限制功能。哪天换了新手机，从上面网盘下载 2.0 覆盖安装就行，
+      配置和账号数据都会保留，不用重新弄。
+    </div>
+
+    <div class="note">
+      <b>安装包在哪：</b>和 2.0 放在同三个网盘里，进去找文件名带 <code>v225</code> 的包即可。
+      TIM 版和 QQ 版的区别跟上面 2.0 一样，看「怎么选版本」那一节。
+    </div>
+  </div>
+
+  <!-- ==================== 获取口令弹窗 ==================== -->
+  <div class="gs-mask" id="gsMask" role="dialog" aria-modal="true" aria-labelledby="gsTitle" hidden>
+    <div class="gs-box">
+      <h3 id="gsTitle">获取口令</h3>
+      <p>需要口令才能使用软件。<br>口令在粉丝群公告里，点「确定」直接跳到加群板块。</p>
+      <div class="gs-btns">
+        <button class="gs-btn ghost" id="gsCancel" type="button">取消</button>
+        <button class="gs-btn solid" id="gsOk" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <p>Lc 登录管理工具 · 作者：Lc</p>
     <p>无广告、无会员、无次数限制</p>
@@ -1079,5 +1237,42 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
 
 </div>
 
+<script>
+/* 【2026-12-11】获取口令弹窗
+ * 一进页面就弹，问用户要不要口令。
+ *   确定 → 平滑滚到「粉丝群」板块并高亮
+ *   取消 → 关闭，停在当前页
+ * App 口令页的「获取口令」按钮就是开这个页面，不带任何参数。 */
+(function () {
+  var mask = document.getElementById('gsMask');
+  var okBtn = document.getElementById('gsOk');
+  var cancelBtn = document.getElementById('gsCancel');
+  if (!mask) return;
+
+  function open() { mask.hidden = false; }
+  function close() { mask.hidden = true; }
+
+  okBtn.addEventListener('click', function () {
+    close();
+    var g = document.getElementById('group');
+    if (g) {
+      g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // 滚到位后再强调一下，让人一眼看到群入口
+      setTimeout(function () {
+        g.classList.add('gs-flash');
+        setTimeout(function () { g.classList.remove('gs-flash'); }, 1600);
+      }, 420);
+    }
+  });
+
+  cancelBtn.addEventListener('click', close);
+  mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  // 进页面就弹：不论带不带锚点都问一次「要不要口令」
+  if (document.readyState === 'complete') open();
+  else window.addEventListener('load', open);
+})();
+</script>
 </body>
 </html>
