@@ -656,7 +656,7 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     <h1>Lc 登录管理工具</h1>
     <p class="sub">安卓端账号登录管理工具 · 上号 / 抓号 / 挂机 三合一</p>
     <div class="badges">
-      <span class="badge on">v231 最新版（2.0）</span>
+      <span class="badge on">v233 最新版（2.0）</span>
       <span class="badge">Android 8.0+</span>
       <span class="badge">免 Root 可用</span>
     </div>
@@ -745,21 +745,21 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
     <div class="vh">
       <span class="vhtag now">主推</span>
       <h3>2.0 版本</h3>
-      <span class="vhver">v231 · 2026.12.12</span>
+      <span class="vhver">v233 · 2026.12.17</span>
     </div>
 
     <div class="ver">
       <div>
         <span class="k">当前版本</span>
-        <span class="v">v231</span>
+        <span class="v">v233</span>
       </div>
       <div>
         <span class="k">发布日期</span>
-        <span class="v">2026.12.12</span>
+        <span class="v">2026.12.17</span>
       </div>
       <div>
         <span class="k">安装包体积</span>
-        <span class="v">约 5.34 MB</span>
+        <span class="v">约 5.41 MB（TIM）/ 5.27 MB（QQ）</span>
       </div>
     </div>
 
@@ -1100,7 +1100,23 @@ footer p:last-child{margin-top:14px;opacity:.72;font-size:12px;letter-spacing:.4
 
   <!-- ==================== 10 更新日志 ==================== -->
   <div class="card" id="changelog">
-    <h2><span class="n">10</span>v231 更新日志</h2>
+    <h2><span class="n">10</span>v233 更新日志</h2>
+
+    <h3>本次更新（v233）</h3>
+    <ul>
+      <li><b>分享文件直接验号</b> — 在文件管理器或聊天里长按 txt 等文件 →「打开方式」选本应用，自动跳到验号页并开始验号，不用再复制粘贴。</li>
+      <li><b>分享入口安全加固</b> — 分享的内容先只留在内存，等更新检测与安全模式全部通过才生效；没装新版的无法用它绕过强制更新。</li>
+      <li><b>验号结果统计改了</b> — 以前只数缓存里的那些记录，号明明都是有效却只显示刚验的几条。现在按你数据号列表里的账号统计；没入库的失效账号不再计入，缓存里蹭着又不在列表的失效残留会自动清掉。</li>
+      <li><b>修复验号缓存被冲光</b> — 同时验很多条时，多个线程改同一份缓存文件会把之前上百条记录冲没。现已加锁 + 原子写入 + 自动备份，不会再丢。</li>
+      <li><b>失效账号不再留缓存</b> — 没存进数据号的失效 / 异常账号不再写缓存。</li>
+      <li><b>修 auth 链接解析</b> — 分享里带 <code>#access_token=...</code> 的链接以前一条都认不出来，全报「请求异常」，现在能正确抽出 token。</li>
+      <li><b>验号列表游戏筛选</b> — 顶部筛选条按屏幕宽度自适应排列，展开收起不闪；切游戏时列表带淡入与上滑动画；新增一键清理无效账号。</li>
+      <li><b>验号详情显示头像</b> — 点开详情卡片、登录前验号弹窗都会渲染号主角色头像。</li>
+      <li><b>批量验号进度与去重</b> — 粘贴多行自动去重，超过 10 条按百分比显示进度，只自动存有效账号、失效不进库。</li>
+      <li><b>跟随系统深色模式</b> — 设置里新增开关，默认开。</li>
+    </ul>
+
+    <h3>v232 版本内容</h3>
 
     <h3>全量更换界面</h3>
     <ul>

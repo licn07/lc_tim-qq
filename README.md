@@ -2,7 +2,7 @@
 
 > 面向多账号场景的轻量安卓管理工具 —— 上号 / 抓号 / 挂机 / 验号，一套搞定。
 >
-> 作者：**Lc** · 当前版本：**v231**（2026.12.12）· 界面：ColorOS 同款凝光视效
+> 作者：**Lc** · 当前版本：**v233**（2026.12.17）· 界面：ColorOS 同款凝光视效
 >
 > 工程有两个同构变体，源码逐字一致，仅包名不同：**TIM 版**（`com.tencent.tim`）/ **QQ 版**（`com.tencent.mobileqq`）。到底该装哪个，见下方「[怎么选包](#怎么选包)」。
 
@@ -162,7 +162,7 @@ APP 启动 ──GET──> GitHub 仓库根目录的 version2.0.json
 
 ```json
 {
-  "versionCode": 231,
+  "versionCode": 232,
   "versionName": "2026.12.12",
   "minVersionCode": 230,
   "changelog": "1. 修复闪屏\\n2. 优化启动动画",
